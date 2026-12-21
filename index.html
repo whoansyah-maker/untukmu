@@ -1,0 +1,281 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Someone Special ❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: linear-gradient(135deg,#170d29,#54264f,#17142e);
+  font-family: Georgia,serif;
+  color: white;
+  text-align: center;
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(white 1px,transparent 1px);
+  background-size: 45px 45px;
+  opacity: .5;
+  pointer-events: none;
+}
+
+.container {
+  width: 90%;
+  max-width: 420px;
+  position: relative;
+  z-index: 2;
+}
+
+h1 {
+  color: #ffd4e8;
+  margin-bottom: 15px;
+}
+
+.subtitle {
+  color: #e8c8df;
+  margin-bottom: 35px;
+}
+
+.envelope {
+  width: 210px;
+  height: 140px;
+  background: #f6b9d2;
+  margin: 35px auto;
+  border-radius: 8px;
+  position: relative;
+  cursor: pointer;
+  box-shadow: 0 0 35px #ff8fc4;
+}
+
+.envelope:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-left: 105px solid transparent;
+  border-right: 105px solid transparent;
+  border-top: 85px solid #ff8fba;
+}
+
+.envelope:after {
+  content: "❤️";
+  position: absolute;
+  top: 55px;
+  left: 90px;
+  font-size: 30px;
+}
+
+.hint {
+  color: #ffd6e8;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  50% {opacity: .4;}
+}
+
+.letter {
+  display: none;
+  background: #fff6fb;
+  color: #542c4c;
+  padding: 27px 22px;
+  border-radius: 20px;
+  box-shadow: 0 0 35px #ffacd1;
+  animation: appear 1s;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+@keyframes appear {
+  from {opacity:0;transform:translateY(30px);}
+  to {opacity:1;transform:translateY(0);}
+}
+
+.letter h2 {
+  color: #c04e83;
+  margin-bottom: 20px;
+}
+
+.letter p {
+  font-size: 15px;
+  line-height: 1.8;
+  margin-bottom: 16px;
+}
+
+.question {
+  color: #c04e83;
+  font-size: 23px;
+  margin: 25px 0;
+}
+
+button {
+  border: none;
+  padding: 12px 20px;
+  border-radius: 30px;
+  background: #d85b91;
+  color: white;
+  cursor: pointer;
+  margin: 6px;
+  font-size: 14px;
+}
+
+button:hover {
+  transform: scale(1.07);
+}
+
+.response {
+  display: none;
+  color: #c04e83;
+  margin-top: 20px;
+  line-height: 1.7;
+  font-size: 17px;
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  animation: float 7s linear forwards;
+  pointer-events: none;
+}
+
+@keyframes float {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="container">
+
+  <div id="intro">
+    <h1>For Someone Special ❤️</h1>
+
+    <p class="subtitle">
+      I have something to tell you...
+    </p>
+
+    <div class="envelope" onclick="openLetter()"></div>
+
+    <p class="hint">Tap the envelope to open my heart ♡</p>
+  </div>
+
+  <div class="letter" id="letter">
+
+    <h2>Dear You, ❤️</h2>
+
+    <p>
+      I don't know exactly when it happened,
+      but somewhere along the way,
+      you became someone special to me.
+    </p>
+
+    <p>
+      Your smile, your presence, and even
+      the smallest moments with you
+      mean more to me than you might realize.
+    </p>
+
+    <p>
+      I've told you how I feel, and now
+      there's just one question left.
+    </p>
+
+    <h2 class="question">
+      Will you be my girlfriend? ❤️
+    </h2>
+
+    <p>
+      I don't want to just admire you from afar anymore.
+      I want to be someone who can make you smile every day.
+    </p>
+
+    <button onclick="yesAnswer()">
+      YES! ❤️
+    </button>
+
+    <button onclick="noAnswer()">
+      I need some time 🤍
+    </button>
+
+    <div class="response" id="response"></div>
+
+    <p style="margin-top:25px;font-style:italic">
+      With all my heart,<br>
+      Someone who secretly admires you.
+    </p>
+
+  </div>
+</div>
+
+<script>
+
+function openLetter() {
+  document.getElementById("intro").style.display = "none";
+  document.getElementById("letter").style.display = "block";
+}
+
+function yesAnswer() {
+  document.getElementById("response").style.display = "block";
+  document.getElementById("response").innerHTML =
+  "You just made me the happiest person! ❤️<br><br>" +
+  "I can't wait to create beautiful memories with you. 💗";
+  hearts();
+}
+
+function noAnswer() {
+  document.getElementById("response").style.display = "block";
+  document.getElementById("response").innerHTML =
+  "That's okay. Take your time. 🤍<br><br>" +
+  "Your feelings matter, and I'll respect your answer.";
+}
+
+function hearts() {
+  for(let i=0;i<30;i++) {
+    setTimeout(()=>{
+      let h=document.createElement("div");
+      h.className="heart";
+      h.innerHTML="❤️";
+      h.style.left=Math.random()*100+"vw";
+      h.style.fontSize=(15+Math.random()*25)+"px";
+      h.style.animationDuration=(3+Math.random()*4)+"s";
+      document.body.appendChild(h);
+      setTimeout(()=>h.remove(),7000);
+    },i*100);
+  }
+}
+
+setInterval(()=>{
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML=["❤️","💕","💗"][Math.floor(Math.random()*3)];
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration="7s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),7000);
+},700);
+
+</script>
+
+</body>
+</html>
